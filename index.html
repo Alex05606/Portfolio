@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+
+<html class="dark scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ANIRBAN_PAL | CS (AI) Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary-container": "#002746",
+              "error-dim": "#d7383b",
+              "on-tertiary-fixed": "#001930",
+              "primary-fixed-dim": "#00e2ee",
+              "inverse-surface": "#fcf8f8",
+              "on-background": "#ffffff",
+              "outline": "#777575",
+              "surface-container": "#1a1919",
+              "tertiary": "#6fb5ff",
+              "on-primary-fixed-variant": "#006065",
+              "primary": "#99f7ff",
+              "on-tertiary-fixed-variant": "#003b66",
+              "surface-bright": "#2c2c2c",
+              "primary-container": "#00f1fe",
+              "error-container": "#9f0519",
+              "surface-variant": "#262626",
+              "tertiary-dim": "#47a2f8",
+              "secondary-dim": "#00d1ed",
+              "on-secondary-fixed-variant": "#005966",
+              "on-secondary": "#004b56",
+              "on-surface-variant": "#adaaaa",
+              "surface-container-highest": "#262626",
+              "error": "#ff716c",
+              "secondary-container": "#006877",
+              "secondary-fixed": "#4be4ff",
+              "on-error": "#490006",
+              "background": "#0e0e0e",
+              "surface": "#0e0e0e",
+              "tertiary-fixed-dim": "#4da8fe",
+              "surface-container-lowest": "#000000",
+              "surface-dim": "#0e0e0e",
+              "on-primary-fixed": "#004145",
+              "on-primary": "#005f64",
+              "on-error-container": "#ffa8a3",
+              "outline-variant": "#494847",
+              "secondary-fixed-dim": "#00d7f4",
+              "surface-container-low": "#131313",
+              "surface-container-high": "#201f1f",
+              "inverse-primary": "#006a70",
+              "secondary": "#00e0fe",
+              "on-secondary-fixed": "#003a43",
+              "on-primary-container": "#00555a",
+              "primary-fixed": "#00f1fe",
+              "on-secondary-container": "#eafbff",
+              "on-surface": "#ffffff",
+              "tertiary-container": "#4da8fe",
+              "tertiary-fixed": "#6fb5ff",
+              "surface-tint": "#99f7ff",
+              "primary-dim": "#00e2ee",
+              "on-tertiary": "#003258",
+              "inverse-on-surface": "#565554"
+            },
+            fontFamily: {
+              "headline": ["Space Grotesk"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      body {
+        background-color: #0e0e0e;
+        color: #ffffff;
+      }
+      .glow-hover:hover {
+        box-shadow: 0 0 20px rgba(0, 242, 255, 0.3);
+      }
+      @keyframes scan {
+        0% { top: -10%; }
+        100% { top: 110%; }
+      }
+      .scan-line {
+        animation: scan 3s linear infinite;
+        background: linear-gradient(to bottom, transparent, #00f2ff, transparent);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#0e0e0e]/60 dark:bg-[#0e0e0e]/60 backdrop-blur-xl border-b border-[#494847]/15 shadow-[0_4px_30px_rgba(0,0,0,0.1)]">
+<div class="flex justify-between items-center px-6 py-4 max-w-full mx-auto">
+<div class="flex items-center gap-3 transition-all duration-300 ease-in-out hover:scale-105">
+<span class="material-symbols-outlined text-[#00f2ff]">terminal</span>
+<span class="text-xl font-bold tracking-tighter text-[#00f2ff] drop-shadow-[0_0_8px_rgba(0,242,255,0.5)] font-headline uppercase">ANIRBAN_PAL</span>
+</div>
+<nav class="hidden md:flex items-center gap-8 font-headline uppercase tracking-widest text-sm">
+<a class="text-[#adaaaa] hover:text-[#00f2ff] transition-colors" href="#hero">Home</a>
+<a class="text-[#adaaaa] hover:text-[#00f2ff] transition-colors" href="#about">About</a>
+<a class="text-[#adaaaa] hover:text-[#00f2ff] transition-colors" href="#projects">Projects</a>
+<a class="text-[#adaaaa] hover:text-[#00f2ff] transition-colors" href="#skills">Skills &amp; Experience</a>
+<a class="text-[#adaaaa] hover:text-[#00f2ff] transition-colors" href="#contact">Contact</a>
+</nav>
+<button class="md:hidden text-[#00f2ff] transition-all duration-300 ease-in-out hover:scale-105">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<main class="pt-16">
+<!-- Hero Section -->
+<section class="relative min-h-[795px] flex flex-col items-center justify-center px-6 text-center overflow-hidden" id="hero">
+<div class="absolute inset-0 z-0 opacity-20">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary rounded-full blur-[120px] opacity-20"></div>
+</div>
+<div class="relative z-10 max-w-4xl mx-auto flex flex-col items-center">
+<!-- User Authentication / Identity Matrix Section -->
+<div class="mb-8 relative group">
+<div class="absolute -inset-4 bg-primary/20 rounded-full blur-xl group-hover:bg-primary/30 transition-all duration-500"></div>
+<div class="relative w-40 h-40 md:w-48 md:h-48 rounded-full border-2 border-primary/50 flex items-center justify-center bg-surface-container overflow-hidden p-1">
+<div class="absolute inset-0 rounded-full border border-primary/30 animate-[spin_10s_linear_infinite]"></div>
+<div class="absolute inset-0 rounded-full border-t-2 border-primary shadow-[0_0_15px_rgba(0,242,255,0.4)]"></div>
+<div class="w-full h-full rounded-full overflow-hidden relative">
+<!-- Placeholder or Current Image -->
+<img alt="Anirban Pal Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ADBb0uhih1F_xajTVbljfYYIw6StOJtY8xTawZ9iAaLPKXji6X9UKwV7oepSdecFJ7d0nLC1Xd9ULTfSZFSwv3kFjSfCCqy9WtfyrR-szNMHIK5B7JPWkunlMrYVFmKXYAkagWd0RjxA8Wbqf0z4eymvwQl7OHkOVsqUdAHIcwlMU-11Ql9gRvTVLq8eF_yxAPXuYGiH-aJMCVW5bxu-vsIFvo8OWcag_YlzTj43Lujx8muLmfdRJ4qBeg5vHSXXqyJY1rhI_vMMxS2X"/>
+<!-- Scanning Animation -->
+<div class="absolute inset-0 overflow-hidden pointer-events-none opacity-40">
+<div class="absolute inset-0 scan-line"></div>
+<div class="absolute inset-0 border-[10px] border-primary/10 rounded-full"></div>
+<div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_50%,transparent_60%,rgba(0,242,255,0.1)_100%)]"></div>
+</div>
+<!-- Technical Overlay -->
+<!-- Interaction Layer -->
+</div>
+</div>
+<!-- Corner Data Overlays -->
+<div class="absolute -top-2 -right-6 font-label text-[8px] text-primary uppercase tracking-[0.2em] whitespace-nowrap bg-black/40 px-2 py-1 border-l border-primary">
+ID: ANR_0746<br/>VERIFIED: TRUE
+</div>
+<div class="absolute -bottom-2 -left-6 font-label text-[8px] text-primary uppercase tracking-[0.2em] whitespace-nowrap bg-black/40 px-2 py-1 border-r border-primary">
+SYS_SYNC: 98%<br/>LATENCY: 12ms
+</div>
+</div>
+<div class="flex items-center justify-center gap-2 mb-6">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse shadow-[0_0_10px_#00e0fe]"></span>
+<span class="font-label text-xs uppercase tracking-[0.2em] text-primary">STATUS: BUILDING_THE_FUTURE</span>
+</div>
+<h1 class="font-headline text-6xl md:text-8xl font-bold mb-6 tracking-tight text-on-surface">
+                    Anirban <span class="text-primary-container drop-shadow-[0_0_15px_rgba(0,241,254,0.4)]">Pal</span>
+</h1>
+<p class="font-headline text-xl md:text-2xl text-on-surface-variant mb-4 uppercase tracking-widest font-light">
+                    Web Developer | AI Enthusiast | Building Smart Solutions
+                </p>
+<p class="max-w-2xl mx-auto text-on-surface-variant/80 mb-10 leading-relaxed text-lg">
+                    I design and develop intelligent web applications that bridge the gap between human intuition and machine intelligence. Specializing in neural-inspired UI and scalable AI integration.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<a class="bg-primary-container text-on-primary px-8 py-4 rounded-md font-bold uppercase tracking-wider transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(0,241,254,0.6)] flex items-center justify-center gap-2" href="#projects">
+                        View Projects <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+<a class="border border-outline-variant text-primary px-8 py-4 rounded-md font-bold uppercase tracking-wider transition-all duration-300 hover:bg-surface-variant/20 hover:border-primary flex items-center justify-center gap-2" href="#contact">
+                        Contact Me
+                    </a>
+</div>
+</div>
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-40">
+<span class="material-symbols-outlined text-primary">expand_more</span>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-24 bg-surface-container-low border-t border-outline-variant/10" id="about">
+<div class="max-w-6xl mx-auto px-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+<div class="relative group">
+<div class="absolute -inset-2 bg-gradient-to-r from-primary to-secondary rounded-xl blur opacity-20 group-hover:opacity-40 transition duration-1000"></div>
+<div class="relative aspect-square overflow-hidden rounded-xl border border-outline-variant/30 bg-surface">
+<img class="w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:scale-110 transition duration-700" data-alt="Close-up of a high-tech computer circuit board with glowing cyan data lines and futuristic mechanical elements" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvuAApFRyBoamOlEsYAatn7171h9rsw9Z-m-QK0TSbikD9VEaX3b0DDdtaREkCP8D-byYtupozMY2Y3tbj2_NKiV5XmYD-QyLghStvb6sYEAPRozEfQuoBS7bVN5OEjY7im78KBw00OgbJvHBYbXfw6nbq2_quCx-YU_MaJSyiimoK2zzDPim-j7R4yHYutUI5MpBfyBVzwVv-9zaKLFhu5IQ0w8Lmqr7NR9i9ZEy7LUdKVGfJN6qKZO-Yuxln0MsK0o_0scNbQcc"/>
+</div>
+</div>
+<div>
+<span class="font-label text-primary text-xs uppercase tracking-[0.3em] mb-4 block">Identity_Matrix</span>
+<h2 class="font-headline text-4xl font-bold mb-8 uppercase tracking-tight">Core Protocol</h2>
+<div class="space-y-6 text-on-surface-variant leading-relaxed text-lg">
+<p>
+                                I am a <span class="text-on-surface font-semibold">B.Tech Computer Science (AI) student</span> dedicated to exploring the intersection of robust web architectures and intelligent algorithms.
+                            </p>
+<p>
+                                My expertise spans the full-stack of modern <span class="text-primary">Web Development</span> and the foundational principles of <span class="text-secondary">Artificial Intelligence</span>. I believe in the philosophy of "learning by building"—turning complex theoretical concepts into functional, scalable software.
+                            </p>
+<div class="pt-6 border-t border-outline-variant/20">
+<div class="flex items-center gap-4 text-sm font-label uppercase tracking-widest text-on-surface">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-lg">terminal</span> Code</span>
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-lg">psychology</span> Intelligence</span>
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-tertiary text-lg">schema</span> Systems</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Projects Section (Bento Grid Style) -->
+<section class="py-24 bg-surface-container-lowest" id="projects">
+<div class="max-w-6xl mx-auto px-6">
+<div class="flex justify-between items-end mb-16">
+<div>
+<span class="font-label text-primary text-xs uppercase tracking-[0.3em] mb-4 block">Output_Gallery</span>
+<h2 class="font-headline text-4xl font-bold uppercase tracking-tight">Project Modules</h2>
+</div>
+<div class="hidden md:block text-right">
+<p class="font-label text-[10px] text-on-surface-variant uppercase tracking-[0.2em]">Total_Deployed: 04</p>
+<p class="font-label text-[10px] text-on-surface-variant uppercase tracking-[0.2em]">Active_Nodes: 02</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6"><!-- MedAlert AI -->
+<div class="md:col-span-6 group relative overflow-hidden rounded-xl bg-surface-container/40 backdrop-blur-md border border-outline-variant/20 hover:border-primary/40 transition-all duration-500 flex flex-col h-[500px]">
+<div class="h-1/2 relative overflow-hidden">
+<img class="w-full h-full object-cover opacity-40 group-hover:scale-110 transition-transform duration-700" data-alt="Futuristic medical interface with blue heart rate monitors and holographic data visualization for an AI emergency system" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBB-Z4N7Pn5GkC_NB2ARHZp4waeFKKVMHoObBoABfTpd6tvKhzVKxV932s76NfxAatY6bpaY-5N6l5BHEkbI7Ip31UL52Y-7HfGf4rrKpkL5nduzpDsfUTrgcjjIkzL6pmjBSu0eDDEbJr1L-rVLLWr2D3r92fjgK9vXt1KfgcDG9WgEuZLUFZsMtqkDFy0Vjt2LLpKINa8yqEiZae-B2km3ZScepgOyegOL4k5SXnd_Uo4J_3ufEo4CRmCELEl3WWyfL1dB5kWV64"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container/60 to-transparent"></div>
+</div>
+<div class="p-8 flex-grow flex flex-col justify-between">
+<div>
+<div class="flex items-center gap-3 mb-4">
+<span class="px-3 py-1 bg-primary/10 text-primary text-[10px] uppercase font-bold tracking-widest border border-primary/20 rounded-full">Deployed</span>
+<span class="px-3 py-1 bg-surface-variant text-on-surface-variant text-[10px] uppercase font-bold tracking-widest rounded-full">Python / ML</span>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-3 uppercase tracking-tight">MedAlert AI</h3>
+<p class="text-on-surface-variant text-sm line-clamp-3">Advanced AI emergency response system utilizing real-time data processing to predict and alert critical medical events before they escalate.</p>
+</div>
+<a class="inline-flex items-center gap-2 text-primary uppercase text-xs font-bold tracking-widest group/btn mt-4" href="https://github.com/Bikram-pal/crisis-connect-ai" rel="noopener noreferrer" target="_blank">
+            Initialize Repository <span class="material-symbols-outlined transition-transform group-hover/btn:translate-x-2">arrow_right_alt</span>
+</a>
+</div>
+</div>
+<!-- StudyBuddy AI -->
+<div class="md:col-span-6 group relative overflow-hidden rounded-xl bg-surface-container/40 backdrop-blur-md border border-outline-variant/20 hover:border-secondary/40 transition-all duration-500 flex flex-col h-[500px]">
+<div class="h-1/2 relative overflow-hidden">
+<img class="w-full h-full object-cover opacity-40 group-hover:scale-110 transition-transform duration-700" data-alt="Digital workstation with multi-monitor setup displaying complex code and study notes in a futuristic office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNqv5lIgg6Pldaw_Rru_DRahqYAL7wF3RzP7_U_A6bSRusDkKZy3tP4DhkCHGnqCeg8Ohy-9J9tl3QznCaxxVV8g9TeTgHRJVMihG_qm9Sy8labaUCdJqPp5AtrBHCo9womq7Znw-PaVUmVjYzvdRknGPvjwoYhL8m_ZctytwPbOjbzQd_xuaLHhvuvi9b23zXmVnklEYUvSdzw5YdGIx8ridGS56oH06MQPNe25Yq3SiYeffcQmGubgW5rcP8Dc0tWmrynaf5sCI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container/60 to-transparent"></div>
+</div>
+<div class="p-8 flex-grow flex flex-col justify-between">
+<div>
+<span class="px-3 py-1 bg-secondary/10 text-secondary text-[10px] uppercase font-bold tracking-widest border border-secondary/20 rounded-full mb-4 inline-block">BETA</span>
+<h3 class="font-headline text-2xl font-bold mb-3 uppercase tracking-tight">StudyBuddy AI</h3>
+<p class="text-on-surface-variant text-sm line-clamp-3">Smart AI tool for students optimizing learning paths through automated summarization and predictive scheduling.</p>
+</div>
+<a class="text-secondary text-xs font-bold tracking-widest uppercase flex items-center gap-2 hover:underline" href="https://github.com/Souvagya06/studybuddy-ai" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-sm">science</span> LAB_TESTING
+        </a>
+</div>
+</div>
+<!-- AI Guru -->
+<div class="md:col-span-6 group relative overflow-hidden rounded-xl bg-surface-container/40 backdrop-blur-md border border-outline-variant/20 hover:border-tertiary/40 transition-all duration-500 flex flex-col h-[500px]">
+<div class="h-1/2 relative overflow-hidden">
+<!-- Updated Background Image and Overlay for AI Guru -->
+<img class="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-700" data-alt="Futuristic humanoid robot head with intricate glowing neural pathways and dark metallic finish" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpzZQ-0AxrtPYK0nuSJ_9mOCtf_XAjQTfbvRU_nE4r1rRQY-NzV8-iN7rBLKn_WkqNAgYF48p89Qo6w42PSRBSDjIIcLksnT5-GHPAs919xFlYZNhiOwqv3reHJINMsvasIUhDF0206ZQAYczCH2x5Y4AJm4jAFQ0Lame-40AqSLkwTEq_8OTGHWRzf4Y4jIDl7gVP_BFka69u9cvJWGO8ogPXxMPAFsT6EQNwbe70Uz-PoNuQqAEARyogBdzfT3aeVHp9OFrjTfQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container via-surface-container/40 to-transparent"></div>
+</div>
+<div class="p-8 flex-grow flex flex-col justify-between relative z-10">
+<div>
+<div class="flex items-center gap-3 mb-4">
+<span class="px-3 py-1 bg-tertiary/10 text-tertiary text-[10px] uppercase font-bold tracking-widest border border-tertiary/20 rounded-full">Ongoing</span>
+<span class="material-symbols-outlined text-tertiary text-xl">smart_toy</span>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-3 uppercase tracking-tight text-white">AI Guru</h3>
+<p class="text-white/80 text-sm line-clamp-3">Ongoing development of a highly personalized assistant utilizing large language models for specialized tech mentorship.</p>
+</div>
+<a class="inline-flex items-center gap-2 text-tertiary uppercase text-xs font-bold tracking-widest group/btn mt-4" href="https://github.com/Alex05606/AI-GURU-your-personalized-ai-guide" rel="noopener noreferrer" target="_blank">
+            Initialize Repository <span class="material-symbols-outlined transition-transform group-hover/btn:translate-x-2">arrow_right_alt</span>
+</a>
+</div>
+</div>
+<!-- Architect.AI -->
+<div class="md:col-span-6 group relative overflow-hidden rounded-xl bg-surface-container/40 backdrop-blur-md border border-outline-variant/20 hover:border-primary/40 transition-all duration-500 flex flex-col h-[500px]">
+<div class="h-1/2 relative overflow-hidden">
+<img class="w-full h-full object-cover opacity-40 grayscale group-hover:grayscale-0 group-hover:scale-110 transition duration-700" data-alt="Sleek modern architectural rendering with glowing glass surfaces and algorithmic structural patterns" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAk9ur8dIV1NZ12GCNRSDvHh3iGrifWTokwVJFek-t8qieMC0fyEblnAmM3gLKHlCmFlERl6iYgbvSCjM6ijnaSVpthryOWvgiU7a1e65ixRmLKGCnxxn0o0ZxYbcieZkkxbPM_ZgkBQYiYiKtvqFe_3Mr7rU0v0ac9wUOUebWlNs3aNMh9W-J8MkSc-hrrnXCU1TNns4NZBSOj9V7vk1-GXw0dcbcrHZyQRkJamWwfLuPNQuxrydp9MU4OQ8oD7xcSGAmt0M1EGks"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container/60 to-transparent"></div>
+</div>
+<div class="p-8 flex-grow flex flex-col justify-between">
+<div>
+<span class="px-3 py-1 bg-on-surface-variant/10 text-on-surface-variant text-[10px] uppercase font-bold tracking-widest rounded-full mb-4 inline-block">Architecture</span>
+<h3 class="font-headline text-2xl font-bold mb-3 uppercase tracking-tight">Architect.AI</h3>
+<p class="text-on-surface-variant text-sm">Designing the next generation of generative AI models focused on modern, sustainable house design and structural analysis.</p>
+</div>
+<div class="text-xs font-label text-primary flex items-center gap-2 mt-4">
+<span class="material-symbols-outlined text-sm">lock</span> ENCRYPTED_MODULE
+        </div>
+</div>
+</div></div>
+</div>
+</section>
+<!-- Experience & Skills Section -->
+<section class="py-24 bg-surface relative overflow-hidden" id="skills">
+<div class="max-w-6xl mx-auto px-6 relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+<!-- Skills -->
+<div class="lg:col-span-2 space-y-12">
+<div>
+<span class="font-label text-primary text-xs uppercase tracking-[0.3em] mb-4 block">Skill_Repository</span>
+<h2 class="font-headline text-4xl font-bold uppercase tracking-tight mb-12">System Expertise</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+<!-- Skill Category 1 -->
+<div class="space-y-4">
+<h3 class="font-headline text-lg font-bold text-on-surface uppercase flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">code</span> Web Development
+                                    </h3>
+<div class="space-y-3">
+<div class="flex justify-between items-center text-xs font-label uppercase tracking-widest text-on-surface-variant">
+<span>HTML / CSS / JS</span>
+<span class="text-primary">95%</span>
+</div>
+<div class="h-1 bg-surface-variant rounded-full overflow-hidden">
+<div class="w-[95%] h-full bg-primary shadow-[0_0_8px_#99f7ff]"></div>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 pt-2">
+<span class="px-2 py-1 bg-surface-container text-[10px] font-label text-on-surface-variant border border-outline-variant/30 uppercase">React</span>
+<span class="px-2 py-1 bg-surface-container text-[10px] font-label text-on-surface-variant border border-outline-variant/30 uppercase">Tailwind</span>
+<span class="px-2 py-1 bg-surface-container text-[10px] font-label text-on-surface-variant border border-outline-variant/30 uppercase">Node.js</span>
+</div>
+</div>
+<!-- Skill Category 2 -->
+<div class="space-y-4">
+<h3 class="font-headline text-lg font-bold text-on-surface uppercase flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">psychology</span> AI / Programming
+                                    </h3>
+<div class="space-y-3">
+<div class="flex justify-between items-center text-xs font-label uppercase tracking-widest text-on-surface-variant">
+<span>Python / ML Basics</span>
+<span class="text-secondary">80%</span>
+</div>
+<div class="h-1 bg-surface-variant rounded-full overflow-hidden">
+<div class="w-[80%] h-full bg-secondary shadow-[0_0_8px_#00e0fe]"></div>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 pt-2"><span class="px-2 py-1 bg-surface-container text-[10px] font-label text-on-surface-variant border border-outline-variant/30 uppercase">Pandas</span>
+<span class="px-2 py-1 bg-surface-container text-[10px] font-label text-on-surface-variant border border-outline-variant/30 uppercase">NumPy</span></div>
+</div>
+<!-- Skill Category 3 -->
+<div class="space-y-4">
+<h3 class="font-headline text-lg font-bold text-on-surface uppercase flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">build</span> Tools &amp; Embedded
+                                    </h3>
+<div class="flex flex-wrap gap-3">
+<div class="flex items-center gap-2 px-4 py-3 bg-surface-container border border-outline-variant/20 rounded-lg">
+<span class="material-symbols-outlined text-on-surface-variant">terminal</span>
+<span class="font-label text-xs uppercase font-bold tracking-widest">GitHub</span>
+</div>
+<div class="flex items-center gap-2 px-4 py-3 bg-surface-container border border-outline-variant/20 rounded-lg">
+<span class="material-symbols-outlined text-on-surface-variant">database</span>
+<span class="font-label text-xs uppercase font-bold tracking-widest">Turso</span>
+</div>
+<div class="flex items-center gap-2 px-4 py-3 bg-surface-container border border-outline-variant/20 rounded-lg">
+<span class="material-symbols-outlined text-on-surface-variant">code_blocks</span>
+<span class="font-label text-xs uppercase font-bold tracking-widest">VS Code</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Experience -->
+<div class="bg-surface-container-high p-8 rounded-xl border border-primary/10 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-5">
+<span class="material-symbols-outlined text-9xl">work</span>
+</div>
+<span class="font-label text-primary text-xs uppercase tracking-[0.3em] mb-4 block">Professional_Log</span>
+<h2 class="font-headline text-2xl font-bold uppercase mb-10">Career Timeline</h2>
+<div class="space-y-12">
+<div class="relative pl-8 border-l border-primary/30">
+<div class="absolute -left-[5px] top-0 w-[9px] h-[9px] bg-primary rounded-full shadow-[0_0_10px_#99f7ff]"></div>
+<span class="block text-[10px] font-label text-primary uppercase tracking-[0.2em] mb-1">ONGOING / 2026</span>
+<h4 class="font-headline font-bold uppercase text-on-surface">Web Dev Intern</h4>
+<p class="text-sm text-secondary font-medium mb-3">Pinnacle Labs</p>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                                    Scheduled to lead front-end architectural enhancements and integrate intelligence-driven UI components for enterprise-level dashboards.
+                                </p>
+</div>
+<div class="relative pl-8 border-l border-outline-variant/30">
+<div class="absolute -left-[5px] top-0 w-[9px] h-[9px] bg-outline-variant rounded-full"></div>
+<span class="block text-[10px] font-label text-on-surface-variant uppercase tracking-[0.2em] mb-1">Present</span>
+<h4 class="font-headline font-bold uppercase text-on-surface">B.Tech CS (AI) Student</h4>
+<p class="text-sm text-on-surface-variant font-medium mb-3">Academic Excellence</p>
+<p class="text-xs text-on-surface-variant/70 leading-relaxed">
+                                    Focusing on Deep Learning architectures, Neural Networks, and full-stack integration protocols.
+                                </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-24 bg-surface-container-low border-t border-outline-variant/10" id="contact">
+<div class="max-w-4xl mx-auto px-6 text-center">
+<span class="font-label text-primary text-xs uppercase tracking-[0.3em] mb-4 block">Uplink_Channel</span>
+<h2 class="font-headline text-5xl font-bold uppercase tracking-tight mb-8">Let's Build the Future</h2>
+<p class="text-on-surface-variant text-lg mb-12 max-w-2xl mx-auto">
+                    Open for collaborations on innovative Web and AI projects. If you have an idea that challenges the status quo, let's establish a connection.
+                </p>
+<div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+<a class="group flex flex-col items-center p-8 bg-surface border border-outline-variant/20 rounded-xl hover:border-primary/50 transition-all duration-300" href="mailto:alex05606@gmail.com">
+<span class="material-symbols-outlined text-primary mb-4 text-3xl transition-transform group-hover:scale-110">mail</span>
+<span class="font-label text-[10px] uppercase text-on-surface-variant tracking-widest mb-1">Protocol: SMTP</span>
+<span class="font-headline font-bold uppercase text-on-surface">Email Me</span>
+</a><div class="group flex flex-col items-center p-8 bg-surface border border-outline-variant/20 rounded-xl hover:border-tertiary/50 transition-all duration-300">
+<div class="flex gap-2 mb-4">
+<span class="material-symbols-outlined text-tertiary text-3xl transition-transform group-hover:scale-110">call</span>
+<span class="material-symbols-outlined text-tertiary text-3xl transition-transform group-hover:scale-110">phone_iphone</span>
+</div>
+<span class="font-label text-[10px] uppercase text-on-surface-variant tracking-widest mb-1">Comm: Voice/Chat</span>
+<div class="text-center">
+<p class="font-headline font-bold uppercase text-on-surface text-sm">7044405606</p>
+<p class="font-label text-[8px] uppercase text-tertiary/70 tracking-tighter">Call &amp; WhatsApp</p>
+</div>
+</div>
+<a class="group flex flex-col items-center p-8 bg-surface border border-outline-variant/20 rounded-xl hover:border-secondary/50 transition-all duration-300" href="https://linkedin.com">
+<span class="material-symbols-outlined text-secondary mb-4 text-3xl transition-transform group-hover:scale-110">network_node</span>
+<span class="font-label text-[10px] uppercase text-on-surface-variant tracking-widest mb-1">Network: LinkedIn</span>
+<span class="font-headline font-bold uppercase text-on-surface">Connect</span>
+</a>
+<a class="group flex flex-col items-center p-8 bg-surface border border-outline-variant/20 rounded-xl hover:border-white/50 transition-all duration-300" href="https://github.com/Alex05606">
+<span class="material-symbols-outlined text-on-surface mb-4 text-3xl transition-transform group-hover:scale-110">terminal</span>
+<span class="font-label text-[10px] uppercase text-on-surface-variant tracking-widest mb-1">Source: GitHub</span>
+<span class="font-headline font-bold uppercase text-on-surface">Alex05606</span>
+</a>
+</div>
+</div>
+</section>
+</main>
+<!-- NavigationDrawer (Mobile Navigation Placeholder) -->
+<aside class="hidden fixed inset-y-0 left-0 h-full w-72 bg-[#000000] dark:bg-[#000000] p-6 rounded-r-lg shadow-[10px_0_30px_rgba(0,242,255,0.05)] z-[60] flex flex-col" id="mobile-nav">
+<div class="flex flex-col items-start gap-2 mb-10 p-4 border-b border-[#494847]/15">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center border border-primary/30 mb-2 overflow-hidden">
+<span class="material-symbols-outlined text-primary">person</span>
+</div>
+<h4 class="font-headline font-bold text-primary uppercase text-lg">Anirban Pal</h4>
+<p class="font-label text-[10px] text-on-surface-variant uppercase tracking-widest">CS (AI) Student</p>
+<p class="font-label text-[8px] text-secondary uppercase tracking-[0.2em]">AVAILABLE_FOR_WORK</p>
+</div>
+<nav class="flex flex-col gap-2 font-['Inter'] uppercase tracking-[0.05em] text-xs">
+<a class="bg-[#262626] text-[#00f2ff] border-l-4 border-[#00f2ff] p-4 flex items-center gap-4" href="#hero"><span class="material-symbols-outlined">home</span> Home</a>
+<a class="text-[#adaaaa] hover:bg-[#1a1919] p-4 flex items-center gap-4 transition-all" href="#about">
+<span class="material-symbols-outlined">person</span> About
+            </a>
+<a class="text-[#adaaaa] hover:bg-[#1a1919] p-4 flex items-center gap-4 transition-all" href="#projects">
+<span class="material-symbols-outlined">code</span> Projects
+            </a>
+<a class="text-[#adaaaa] hover:bg-[#1a1919] p-4 flex items-center gap-4 transition-all" href="#skills"><span class="material-symbols-outlined">psychology</span> Skills &amp; Experience</a>
+<a class="text-[#adaaaa] hover:bg-[#1a1919] p-4 flex items-center gap-4 transition-all" href="#contact">
+<span class="material-symbols-outlined">mail</span> Contact
+            </a>
+</nav>
+</aside>
+<!-- Footer -->
+<footer class="bg-[#000000] dark:bg-[#000000] w-full border-t border-[#494847]/15">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 py-12 w-full gap-4 max-w-full mx-auto">
+<div class="text-left">
+<p class="font-['Inter'] text-[10px] uppercase tracking-widest text-[#adaaaa] mb-2 opacity-80 hover:opacity-100 transition-opacity">
+                    © 2024 ANIRBAN_PAL. ALL_SYSTEMS_OPERATIONAL
+                </p>
+<p class="font-['Inter'] text-[9px] uppercase tracking-[0.3em] text-primary/60">
+                    Building the future by combining Web Development and Artificial Intelligence.
+                </p>
+</div>
+<div class="flex items-center gap-8">
+<a class="font-['Inter'] text-[10px] uppercase tracking-widest text-[#adaaaa] hover:text-[#00f2ff] transition-opacity opacity-80 hover:opacity-100" href="#">GitHub</a>
+<a class="font-['Inter'] text-[10px] uppercase tracking-widest text-[#adaaaa] hover:text-[#00f2ff] transition-opacity opacity-80 hover:opacity-100" href="#">LinkedIn</a>
+<a class="font-['Inter'] text-[10px] uppercase tracking-widest text-[#adaaaa] hover:text-[#00f2ff] transition-opacity opacity-80 hover:opacity-100" href="#">Twitter</a>
+</div>
+</div>
+</footer>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const navLinks = document.querySelectorAll('header nav a');
+    const sections = document.querySelectorAll('section[id]');
+
+    const setActiveLink = (id) => {
+      navLinks.forEach(link => {
+        if (link.getAttribute('href') === `#${id}`) {
+          link.classList.add('text-[#00f2ff]', 'border-b-2', 'border-[#00f2ff]', 'pb-1');
+          link.classList.remove('text-[#adaaaa]');
+        } else {
+          link.classList.remove('text-[#00f2ff]', 'border-b-2', 'border-[#00f2ff]', 'pb-1');
+          link.classList.add('text-[#adaaaa]');
+        }
+      });
+    };
+
+    // Click Handler
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        const id = link.getAttribute('href').substring(1);
+        setActiveLink(id);
+      });
+    });
+
+    // Intersection Observer for Scrolling
+    const observerOptions = {
+      root: null,
+      rootMargin: '-20% 0px -70% 0px',
+      threshold: 0
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          setActiveLink(entry.target.id);
+        }
+      });
+    }, observerOptions);
+
+    sections.forEach(section => observer.observe(section));
+  });
+</script></body></html>
